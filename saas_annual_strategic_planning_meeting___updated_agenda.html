@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAAS Annual Strategic Planning Meeting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #f4f6f9;
+      padding: 30px 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #003366 0%, #0055a5 100%);
+      color: white;
+      padding: 36px 40px 28px;
+      text-align: center;
+    }
+
+    .header .event-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .meta-item .icon {
+      font-size: 15px;
+    }
+
+    /* Agenda Body */
+    .agenda-body {
+      padding: 30px 40px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #0055a5;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e8edf5;
+    }
+
+    /* Agenda Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    tr {
+      border-bottom: 1px solid #eef0f5;
+    }
+
+    tr:last-child {
+      border-bottom: none;
+    }
+
+    td {
+      padding: 14px 10px;
+      vertical-align: top;
+    }
+
+    /* Time column */
+    td.time {
+      width: 140px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0055a5;
+      white-space: nowrap;
+      padding-right: 16px;
+      padding-top: 16px;
+    }
+
+    /* Session column */
+    td.session {
+      font-size: 14px;
+    }
+
+    .session-name {
+      font-weight: 600;
+      color: #1a1a2e;
+      margin-bottom: 3px;
+    }
+
+    .session-sub {
+      font-size: 12.5px;
+      color: #666;
+      margin-top: 2px;
+    }
+
+    /* Row types */
+    tr.break-row td {
+      background: #f8f9fc;
+    }
+
+    tr.break-row .session-name {
+      color: #555;
+      font-weight: 500;
+    }
+
+    tr.break-row td.time {
+      color: #888;
+    }
+
+    tr.lunch-row td {
+      background: #fff8f0;
+    }
+
+    tr.lunch-row td.time {
+      color: #c97a1e;
+    }
+
+    tr.highlight-row td {
+      background: #f0f5ff;
+    }
+
+    /* Left accent bar */
+    tr.highlight-row td.session {
+      border-left: 3px solid #0055a5;
+      padding-left: 13px;
+    }
+
+    tr.break-row td.session {
+      border-left: 3px solid #ccc;
+      padding-left: 13px;
+    }
+
+    tr.lunch-row td.session {
+      border-left: 3px solid #f0a830;
+      padding-left: 13px;
+    }
+
+    tr.standard-row td.session {
+      border-left: 3px solid #6fa8dc;
+      padding-left: 13px;
+    }
+
+    /* Notes section */
+    .notes-section {
+      margin-top: 28px;
+      background: #f0f5ff;
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+
+    .notes-section .section-title {
+      margin-bottom: 12px;
+    }
+
+    .notes-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .notes-list li {
+      font-size: 13px;
+      color: #444;
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .notes-list li::before {
+      content: "•";
+      color: #0055a5;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .subject-change {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: #888;
+      font-style: italic;
+      text-align: right;
+    }
+
+    /* Footer */
+    .footer {
+      background: #003366;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="event-label">UCI Auxiliary Services</div>
+      <h1>SAAS Annual Strategic Planning Meeting</h1>
+      <div class="header-meta">
+        <div class="meta-item">
+          <span class="icon">📅</span>
+          <span>Thursday, June 25, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="icon">📍</span>
+          <span>University Hills Community Center<br>1083 California Ave, Irvine, CA 92617</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agenda -->
+    <div class="agenda-body">
+      <div class="section-title">Meeting Agenda</div>
+
+      <table>
+        <tr class="standard-row">
+          <td class="time">08:30 – 09:00 AM</td>
+          <td class="session">
+            <div class="session-name">Welcome &amp; Breakfast</div>
+          </td>
+        </tr>
+        <tr class="standard-row">
+          <td class="time">09:00 – 09:30 AM</td>
+          <td class="session">
+            <div class="session-name">Updates</div>
+            <div class="session-sub">National / Campus</div>
+          </td>
+        </tr>
+        <tr class="standard-row">
+          <td class="time">09:30 – 10:15 AM</td>
+          <td class="session">
+            <div class="session-name">ZOT Analysis</div>
+          </td>
+        </tr>
+        <tr class="break-row">
+          <td class="time">10:15 – 10:30 AM</td>
+          <td class="session">
+            <div class="session-name">☕ Break</div>
+          </td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="time">10:30 AM – 12:00 PM</td>
+          <td class="session">
+            <div class="session-name">Redefining Leadership for the Digital Age — Part 1</div>
+            <div class="session-sub">Brice Kikuchi, Associate Vice Chancellor · UCI Auxiliary Services</div>
+          </td>
+        </tr>
+        <tr class="lunch-row">
+          <td class="time">12:00 – 01:00 PM</td>
+          <td class="session">
+            <div class="session-name">🍽 Lunch</div>
+          </td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="time">01:00 – 02:45 PM</td>
+          <td class="session">
+            <div class="session-name">Redefining Leadership for the Digital Age — Parts 2 &amp; 3</div>
+            <div class="session-sub">Brice Kikuchi, Associate Vice Chancellor · UCI Auxiliary Services</div>
+          </td>
+        </tr>
+        <tr class="break-row">
+          <td class="time">02:45 – 03:00 PM</td>
+          <td class="session">
+            <div class="session-name">☕ Break &amp; Snacks</div>
+          </td>
+        </tr>
+        <tr class="standard-row">
+          <td class="time">03:00 – 03:30 PM</td>
+          <td class="session">
+            <div class="session-name">Recap &amp; Evaluation</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Notes -->
+      <div class="notes-section">
+        <div class="section-title">Notes</div>
+        <ul class="notes-list">
+          <li>Please arrive promptly to ensure full participation.</li>
+          <li>Refreshments will be available throughout the day.</li>
+          <li>Please bring laptops for the group activity.</li>
+        </ul>
+        <div class="subject-change">*Subject to change*</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      UCI Auxiliary Services &nbsp;|&nbsp; University Hills Community Center &nbsp;|&nbsp; June 25, 2026
+    </div>
+
+  </div>
+</body>
+</html>
